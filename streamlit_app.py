@@ -7,60 +7,72 @@ st.set_page_config(
     layout="centered"
 )
 
-# 2. Styling CSS (Pastel Light & Dark Mode + Hirarki Font & Alignment)
+# 2. Styling CSS (Font Google Cormorant Garamond + Pastel + Responsive)
 st.markdown("""
     <style>
-    /* Variabel Warna Pastel */
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap');
+
     :root {
-        --bg-card-light: #FAF7F2;
-        --border-light: #E8E2D5;
-        --text-main-light: #3D3A36;
-        --accent-light: #8B7E74;
+        --text-title: #3A3330;
+        --text-sub: #7A6F6D;
+        --bg-card: #FAF7F2;
+        --border-card: #E8E2D5;
     }
 
     @media (prefers-color-scheme: dark) {
         :root {
-            --bg-card-light: #2A2D32;
-            --border-light: #3F444C;
-            --text-main-light: #E2E8F0;
-            --accent-light: #CBD5E1;
+            --text-title: #F1EFEA;
+            --text-sub: #B8ADA9;
+            --bg-card: #22252A;
+            --border-card: #363B42;
         }
     }
 
-    /* Hirarki Ukuran & Alignment Font */
     .main-title {
-        font-family: 'Georgia', serif;
-        font-size: 2.3rem;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.8rem;
         font-weight: 700;
         text-align: center;
-        color: var(--text-main-light);
+        color: var(--text-title);
+        letter-spacing: 3px;
         margin-bottom: 0.2rem;
     }
     
     .sub-title {
-        font-family: 'Georgia', serif;
-        font-size: 1.4rem;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 0.95rem;
         font-style: italic;
         text-align: center;
-        color: var(--accent-light);
-        margin-bottom: 1.5rem;
+        color: var(--text-sub);
+        margin-bottom: 1.8rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .act-header {
-        font-family: 'Georgia', serif;
+        font-family: 'Cormorant Garamond', serif;
         font-size: 1.6rem;
-        font-weight: 600;
+        font-weight: 700;
         text-align: center;
-        color: var(--text-main-light);
+        color: var(--text-title);
         margin-top: 1rem;
-        margin-bottom: 0.5rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px solid var(--border-light);
+        margin-bottom: 0.2rem;
+        letter-spacing: 1px;
+    }
+
+    .act-desc {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.05rem;
+        font-style: italic;
+        text-align: center;
+        color: var(--text-sub);
+        margin-bottom: 2rem;
     }
 
     .poem-card {
-        background-color: var(--bg-card-light);
-        border: 1px solid var(--border-light);
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-card);
         border-radius: 12px;
         padding: 1.8rem;
         margin-bottom: 2rem;
@@ -68,30 +80,32 @@ st.markdown("""
     }
 
     .poem-title {
-        font-family: 'Georgia', serif;
-        font-size: 1.3rem;
-        font-weight: 600;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.4rem;
+        font-weight: 700;
         text-align: center;
-        color: var(--text-main-light);
+        color: var(--text-title);
         margin-bottom: 1.2rem;
     }
 
     .poem-body {
-        font-family: 'Georgia', serif;
-        font-size: 1.05rem;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15rem;
         line-height: 1.8;
         text-align: left;
         white-space: pre-line;
-        color: var(--text-main-light);
+        color: var(--text-title);
     }
 
     .intro-card {
-        background-color: var(--bg-card-light);
-        border-left: 4px solid var(--accent-light);
+        background-color: var(--bg-card);
+        border-left: 3px solid var(--text-sub);
         padding: 1.5rem;
         border-radius: 6px;
-        font-family: 'Georgia', serif;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15rem;
         line-height: 1.8;
+        color: var(--text-title);
     }
     </style>
 """, unsafe_allow_html=True)
@@ -113,7 +127,7 @@ def go_home():
 BABAK_DATA = {
     1: {
         "title": "BABAK I: AWAL & KEKAGUMAN",
-        "desc": "Tentang benih ketertarikan, mengagumi dari kejauhan, dan rasa penasaran yang mulai tumbuh.",
+        "desc": "Tentang benih ketertarikan, mengagumi dari jauh, dan rasa penasaran.",
         "poems": [
             {
                 "title": "1. Bertemu",
@@ -167,7 +181,7 @@ Walau akhirnya berpasrah pada keadaan"""
     },
     2: {
         "title": "BABAK II: HARAPAN & PENGIKAT RASA",
-        "desc": "Dinamika perasaan yang makin dalam, doa pendewasaan, dan dilema batas hubungan.",
+        "desc": "Dinamika perasaan yang makin dalam, doa, dan dilema batas hubungan.",
         "poems": [
             {
                 "title": "4. Menunggu",
@@ -256,7 +270,7 @@ Pertanyaan darimu setiap pekannya."""
     },
     3: {
         "title": "BABAK III: KERETAKAN & PERUBAHAN SIKAP",
-        "desc": "Keheningan yang membingungkan, jarak yang merenggang, dan tanya yang tak pernah terjawab.",
+        "desc": "Keheningan yang membingungkan, jarak yang merenggang, dan tanya tanpa jawab.",
         "poems": [
             {
                 "title": "7. Potret",
@@ -314,7 +328,7 @@ Semoga kau paham arah yang kau tuju."""
     },
     4: {
         "title": "BABAK IV: PELEPASAN & KEIKHLASAN",
-        "desc": "Puncak perjalanan rasa: Belajar berdamai, memaafkan luka, dan pamit dari rasa yang pernah menetap.",
+        "desc": "Puncak perjalanan rasa: Belajar berdamai, memaafkan, dan mengikhlaskan.",
         "poems": [
             {
                 "title": "10. Melepaskan",
@@ -402,7 +416,7 @@ Bagi hatiku."""
 # TAMPILAN SLIDE
 # ---------------------------------------------------------
 
-# SLIDE 1: LANDING PAGE
+# SLIDE 1: COVER
 if st.session_state.slide == 1:
     st.write("<br><br>", unsafe_allow_html=True)
     st.markdown("<div class='main-title'>JEJAK RASA</div>", unsafe_allow_html=True)
@@ -413,19 +427,16 @@ if st.session_state.slide == 1:
     with col2:
         st.button("Mulai Perjalanan →", on_click=go_next, use_container_width=True, type="primary")
 
-# SLIDE 2: PROLOG & PENULIS
+# SLIDE 2: KATA PENGANTAR
 elif st.session_state.slide == 2:
     st.markdown("<div class='main-title'>JEJAK RASA</div>", unsafe_allow_html=True)
-    st.markdown("<div class='sub-title'>Kata Pengantar & Profil Penulis</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sub-title'>Kata Pengantar</div>", unsafe_allow_html=True)
     
     st.markdown("""
     <div class='intro-card'>
     <b>Selamat Datang, Reader.</b><br><br>
     <i>"Setiap perjalanan selalu meninggalkan jejak rasa—tentang mengagumi dari jauh, jeda yang membingungkan, hingga keputusan untuk mengikhlaskan."</i><br><br>
     Kumpulan puisi ini adalah catatan ringkas tentang bagaimana kita bertumbuh, merawat rindu, dan belajar berdamai dengan keadaan. Terbagi dalam 4 babak perjalanan rasa, semoga ada bait yang mampu mewakili apa yang sedang atau pernah hatimu rasakan.
-    <br><br>
-    <b>Salam hangat,</b><br>
-    <i>Naely Luthfiyah</i>
     </div>
     """, unsafe_allow_html=True)
 
@@ -435,8 +446,7 @@ elif 3 <= st.session_state.slide <= 6:
     act_data = BABAK_DATA[act_num]
     
     st.markdown(f"<div class='act-header'>{act_data['title']}</div>", unsafe_allow_html=True)
-    st.markdown(f"<div class='sub-title' style='font-size:0.95rem;'>{act_data['desc']}</div>", unsafe_allow_html=True)
-    st.write("")
+    st.markdown(f"<div class='act-desc'>{act_data['desc']}</div>", unsafe_allow_html=True)
     
     for poem in act_data["poems"]:
         st.markdown(f"""
@@ -446,40 +456,30 @@ elif 3 <= st.session_state.slide <= 6:
         </div>
         """, unsafe_allow_html=True)
 
-# SLIDE 7: EPILOG & INTERAKSI
+# SLIDE 7: EPILOG
 elif st.session_state.slide == 7:
     st.markdown("<div class='main-title'>EPILOG</div>", unsafe_allow_html=True)
     st.markdown("<div class='sub-title'>Terima Kasih Telah Membaca</div>", unsafe_allow_html=True)
     
     st.markdown("""
     <div class='intro-card' style='text-align: center;'>
-    Terima kasih sudah menemani perjalanan rasa ini hingga akhir.<br>
-    Setiap luka punya caranya sendiri untuk sembuh, dan setiap keikhlasan selalu menyisa ruang untuk tumbuh.
+    Terima kasih sudah menemani perjalanan rasa ini hingga akhir.<br><br>
+    Setiap luka punya caranya sendiri untuk sembuh, dan setiap keikhlasan selalu menyisa ruang untuk tumbuh. Sampai jumpa di jejak-jejak cerita berikutnya.
     </div>
     """, unsafe_allow_html=True)
-    
-    st.write("<br>", unsafe_allow_html=True)
-    st.subheader("Bagikan Kesanmu")
-    user_comment = st.text_area("Bait atau judul mana yang paling mewakili perasaanmu saat ini?", placeholder="Tuliskan ceritamu atau puisi favoritmu di sini...")
-    
-    if st.button("Kirim Kesan", type="primary"):
-        if user_comment:
-            st.success("Terima kasih sudah berbagi cerita! Kesanmu sangat berarti.")
-        else:
-            st.warning("Silakan tulis pesanmu terlebih dahulu.")
 
 # ---------------------------------------------------------
-# NAVIGASI BOTTOM BAR (UNTUK SLIDE 2 - 7)
+# NAVIGASI BOTTOM BAR EMOJI (SLIDE 2 - 7)
 # ---------------------------------------------------------
 if st.session_state.slide > 1:
     st.divider()
     c1, c2, c3 = st.columns([1, 1, 1])
     
     with c1:
-        st.button("← Sebelumnya", on_click=go_prev, use_container_width=True)
+        st.button("←", on_click=go_prev, use_container_width=True)
     with c2:
-        st.button("🏠 Beranda", on_click=go_home, use_container_width=True)
+        st.button("🏠", on_click=go_home, use_container_width=True)
     with c3:
         if st.session_state.slide < 7:
-            st.button("Selanjutnya →", on_click=go_next, use_container_width=True)
-    
+            st.button("→", on_click=go_next, use_container_width=True)
+            
