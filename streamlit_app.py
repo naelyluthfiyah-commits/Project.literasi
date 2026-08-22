@@ -136,7 +136,7 @@ st.markdown("""
         font-size: 1.2rem;
         line-height: 1.8;
         text-align: left;
-        white-space: pre-line;
+        white-space: pre-wrap;
         color: var(--text-title);
     }
 
@@ -191,8 +191,8 @@ Dalam hening yang terendap"""
             },
             {
                 "title": "Dia",
-                "content": """Angin berhembus menembus tubuhnya
-Melewati setiap helai rambutnya
+                "content": """Angin berembus menembus tubuhnya
+Melewati juntaian rambutnya
 Membuatnya tampak sempurna
 
 Rambutnya berkibar
@@ -455,10 +455,10 @@ Bagi hatiku."""
     }
 }
 
-# 5. Navigasi Sidebar Berhirarki dengan Karakter Em-Space (\u2003) untuk Indentasi
-INDENT = "\u2003\u2003"  # Menghasilkan jarak indentasi lebar yang tidak di-collapse HTML
+# 5. Navigasi Sidebar Berhirarki dengan Karakter Em-Space (\u2003)
+INDENT = "\u2003\u2003"
 
-st.sidebar.title("Daftar Isi📝")
+st.sidebar.title("📖 Navigasi Halaman")
 
 nav_options = [
     "Cover Utama",
@@ -590,3 +590,4 @@ if st.session_state.slide > 1:
     with b_col3:
         if st.session_state.slide < 7:
             st.button("→", on_click=go_next, use_container_width=True)
+            
