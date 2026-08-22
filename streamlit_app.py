@@ -455,28 +455,30 @@ Bagi hatiku."""
     }
 }
 
-# 5. Navigasi Sidebar Berhirarki
+# 5. Navigasi Sidebar Berhirarki dengan Karakter Em-Space (\u2003) untuk Indentasi
+INDENT = "\u2003\u2003"  # Menghasilkan jarak indentasi lebar yang tidak di-collapse HTML
+
 st.sidebar.title("📖 Navigasi Halaman")
 
 nav_options = [
     "Cover Utama",
     "Kata Pengantar",
     "Babak I",
-    "   • Bertemu",
-    "   • Dia",
-    "   • Mengenalmu",
+    f"{INDENT}• Bertemu",
+    f"{INDENT}• Dia",
+    f"{INDENT}• Mengenalmu",
     "Babak II",
-    "   • Menunggu",
-    "   • Dua Puluh Tahun",
-    "   • Kapan Pulang?",
+    f"{INDENT}• Menunggu",
+    f"{INDENT}• Dua Puluh Tahun",
+    f"{INDENT}• Kapan Pulang?",
     "Babak III",
-    "   • Potret",
-    "   • Sikapmu",
-    "   • Berubah",
+    f"{INDENT}• Potret",
+    f"{INDENT}• Sikapmu",
+    f"{INDENT}• Berubah",
     "Babak IV",
-    "   • Melepaskan",
-    "   • Singgah dan Pergi",
-    "   • Nihil",
+    f"{INDENT}• Melepaskan",
+    f"{INDENT}• Singgah dan Pergi",
+    f"{INDENT}• Nihil",
     "Epilog"
 ]
 
@@ -484,21 +486,21 @@ nav_to_slide = {
     "Cover Utama": 1,
     "Kata Pengantar": 2,
     "Babak I": 3,
-    "   • Bertemu": 3,
-    "   • Dia": 3,
-    "   • Mengenalmu": 3,
+    f"{INDENT}• Bertemu": 3,
+    f"{INDENT}• Dia": 3,
+    f"{INDENT}• Mengenalmu": 3,
     "Babak II": 4,
-    "   • Menunggu": 4,
-    "   • Dua Puluh Tahun": 4,
-    "   • Kapan Pulang?": 4,
+    f"{INDENT}• Menunggu": 4,
+    f"{INDENT}• Dua Puluh Tahun": 4,
+    f"{INDENT}• Kapan Pulang?": 4,
     "Babak III": 5,
-    "   • Potret": 5,
-    "   • Sikapmu": 5,
-    "   • Berubah": 5,
+    f"{INDENT}• Potret": 5,
+    f"{INDENT}• Sikapmu": 5,
+    f"{INDENT}• Berubah": 5,
     "Babak IV": 6,
-    "   • Melepaskan": 6,
-    "   • Singgah dan Pergi": 6,
-    "   • Nihil": 6,
+    f"{INDENT}• Melepaskan": 6,
+    f"{INDENT}• Singgah dan Pergi": 6,
+    f"{INDENT}• Nihil": 6,
     "Epilog": 7
 }
 
