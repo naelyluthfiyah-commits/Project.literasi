@@ -567,6 +567,7 @@ elif 3 <= st.session_state.slide <= 6:
 
 # SLIDE 7: EPILOG
 elif st.session_state.slide == 7:
+    st.markdown("<div class='main-title'>EPILOG</div>", unsafe_allow_html=True)
     
     st.markdown("""
     <div class='intro-card' style='text-align: center;'>
