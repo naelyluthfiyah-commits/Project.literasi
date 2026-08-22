@@ -7,7 +7,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# 2. Styling CSS (Pastel + Force Horizontal Row untuk Tombol HP)
+# 2. Styling CSS (Font Google Cormorant Garamond + Penyesuaian Ukuran)
 st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap');
@@ -28,7 +28,7 @@ st.markdown("""
         }
     }
 
-    /* Trik CSS: Paksa tombol navigasi tetap 1 baris berjejer di Layar HP */
+    /* Trik CSS: Paksa tombol navigasi bawah tetap 1 baris berjejer di Layar HP */
     div[data-testid="stHorizontalBlock"] {
         display: flex !important;
         flex-direction: row !important;
@@ -42,7 +42,38 @@ st.markdown("""
         min-width: 0 !important;
     }
 
-    /* Typography */
+    /* Custom Styling Tombol Utama (Lebih Panjang & Besar) */
+    div.stButton > button {
+        font-size: 1.1rem !important;
+        font-weight: 600 !important;
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 8px !important;
+    }
+
+    /* Typography Cover diperbesar */
+    .cover-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3.8rem;
+        font-weight: 700;
+        text-align: center;
+        color: var(--text-title);
+        letter-spacing: 4px;
+        margin-bottom: 0.5rem;
+        line-height: 1.1;
+    }
+    
+    .cover-subtitle {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-style: italic;
+        text-align: center;
+        color: var(--text-sub);
+        margin-bottom: 2.5rem;
+        white-space: nowrap; /* Mengunci teks tetap 1 baris */
+        letter-spacing: 0.5px;
+    }
+
+    /* Typography Umum */
     .main-title {
         font-family: 'Cormorant Garamond', serif;
         font-size: 2.8rem;
@@ -52,22 +83,19 @@ st.markdown("""
         letter-spacing: 3px;
         margin-bottom: 0.2rem;
     }
-    
+
     .sub-title {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 0.95rem;
+        font-size: 1.1rem;
         font-style: italic;
         text-align: center;
         color: var(--text-sub);
         margin-bottom: 1.8rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     .act-header {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 1.6rem;
+        font-size: 1.8rem;
         font-weight: 700;
         text-align: center;
         color: var(--text-title);
@@ -78,7 +106,7 @@ st.markdown("""
 
     .act-desc {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         font-style: italic;
         text-align: center;
         color: var(--text-sub);
@@ -96,7 +124,7 @@ st.markdown("""
 
     .poem-title {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 1.4rem;
+        font-size: 1.5rem;
         font-weight: 700;
         text-align: center;
         color: var(--text-title);
@@ -105,7 +133,7 @@ st.markdown("""
 
     .poem-body {
         font-family: 'Cormorant Garamond', serif;
-        font-size: 1.15rem;
+        font-size: 1.2rem;
         line-height: 1.8;
         text-align: left;
         white-space: pre-line;
@@ -118,7 +146,7 @@ st.markdown("""
         padding: 1.5rem;
         border-radius: 6px;
         font-family: 'Cormorant Garamond', serif;
-        font-size: 1.15rem;
+        font-size: 1.2rem;
         line-height: 1.8;
         color: var(--text-title);
     }
@@ -138,7 +166,7 @@ def go_prev():
 def go_home():
     st.session_state.slide = 1
 
-# 4. Data 12 Puisi (Tanpa Nomor Judul)
+# 4. Data 12 Puisi
 BABAK_DATA = {
     1: {
         "title": "BABAK I: AWAL & KEKAGUMAN",
@@ -427,7 +455,7 @@ Bagi hatiku."""
     }
 }
 
-# 5. Navigasi Sidebar (Pintasan Langsung ke Babak / Puisi)
+# 5. Navigasi Sidebar
 st.sidebar.title("📖 Navigasi Halaman")
 
 nav_options = [
@@ -454,13 +482,11 @@ if target_slide != st.session_state.slide:
 # SLIDE 1: COVER
 if st.session_state.slide == 1:
     st.write("<br><br>", unsafe_allow_html=True)
-    st.markdown("<div class='main-title'>JEJAK RASA</div>", unsafe_allow_html=True)
-    st.markdown("<div class='sub-title'>Perjalanan Mencari Cinta dalam 4 Babak</div>", unsafe_allow_html=True)
+    st.markdown("<div class='cover-title'>JEJAK RASA</div>", unsafe_allow_html=True)
+    st.markdown("<div class='cover-subtitle'>Perjalanan Mencari Cinta dalam 4 Babak</div>", unsafe_allow_html=True)
     st.write("<br>", unsafe_allow_html=True)
     
-    col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        st.button("Mulai Perjalanan →", on_click=go_next, use_container_width=True, type="primary")
+    st.button("Mulai Perjalanan", on_click=go_next, use_container_width=True, type="primary")
 
 # SLIDE 2: KATA PENGANTAR
 elif st.session_state.slide == 2:
@@ -517,4 +543,4 @@ if st.session_state.slide > 1:
     with b_col3:
         if st.session_state.slide < 7:
             st.button("→", on_click=go_next, use_container_width=True)
-    
+            
