@@ -191,8 +191,8 @@ Dalam hening yang terendap"""
             },
             {
                 "title": "Dia",
-                "content": """Angin berembus menembus tubuhnya
-Melewati juntaian rambutnya
+                "content": """Angin berhembus menembus tubuhnya
+Melewati setiap helai rambutnya
 Membuatnya tampak sempurna
 
 Rambutnya berkibar
@@ -458,7 +458,7 @@ Bagi hatiku."""
 # 5. Navigasi Sidebar Berhirarki dengan Karakter Em-Space (\u2003) untuk Indentasi
 INDENT = "\u2003\u2003"  # Menghasilkan jarak indentasi lebar yang tidak di-collapse HTML
 
-st.sidebar.title("📖 Navigasi Halaman")
+st.sidebar.title("Daftar Isi📝")
 
 nav_options = [
     "Cover Utama",
@@ -567,8 +567,6 @@ elif 3 <= st.session_state.slide <= 6:
 
 # SLIDE 7: EPILOG
 elif st.session_state.slide == 7:
-    st.markdown("<div class='main-title'>EPILOG</div>", unsafe_allow_html=True)
-    st.markdown("<div class='sub-title'>Terima Kasih Telah Membaca</div>", unsafe_allow_html=True)
     
     st.markdown("""
     <div class='intro-card' style='text-align: center;'>
