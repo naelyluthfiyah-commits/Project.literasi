@@ -7,7 +7,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# 2. Styling CSS (Font Google Cormorant Garamond + Pastel + Responsive)
+# 2. Styling CSS (Pastel + Force Horizontal Row untuk Tombol HP)
 st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap');
@@ -28,6 +28,21 @@ st.markdown("""
         }
     }
 
+    /* Trik CSS: Paksa tombol navigasi tetap 1 baris berjejer di Layar HP */
+    div[data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.5rem !important;
+    }
+    div[data-testid="stHorizontalBlock"] > div {
+        flex: 1 1 0px !important;
+        min-width: 0 !important;
+    }
+
+    /* Typography */
     .main-title {
         font-family: 'Cormorant Garamond', serif;
         font-size: 2.8rem;
@@ -110,7 +125,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# 3. Manajemen Navigasi Slide
+# 3. Manajemen State Slide
 if "slide" not in st.session_state:
     st.session_state.slide = 1
 
@@ -123,14 +138,14 @@ def go_prev():
 def go_home():
     st.session_state.slide = 1
 
-# 4. Data 12 Puisi Terbagi dalam 4 Babak
+# 4. Data 12 Puisi (Tanpa Nomor Judul)
 BABAK_DATA = {
     1: {
         "title": "BABAK I: AWAL & KEKAGUMAN",
         "desc": "Tentang benih ketertarikan, mengagumi dari jauh, dan rasa penasaran.",
         "poems": [
             {
-                "title": "1. Bertemu",
+                "title": "Bertemu",
                 "content": """Menyapa di balik dinding berjajar
 Tersenyum bila kau menyapa
 Semangat ketika pulang belajar
@@ -147,7 +162,7 @@ Membawa hangat di dada
 Dalam hening yang terendap"""
             },
             {
-                "title": "2. Dia",
+                "title": "Dia",
                 "content": """Angin berembus menembus tubuhnya
 Melewati juntaian rambutnya
 Membuatnya tampak sempurna
@@ -166,7 +181,7 @@ Memberi harapan sederhana
 Tentang impian yang nyata"""
             },
             {
-                "title": "3. Mengenalmu",
+                "title": "Mengenalmu",
                 "content": """Aku mengenalmu
 Tapi tak memahamimu
 Setiap hari kita bertemu
@@ -184,7 +199,7 @@ Walau akhirnya berpasrah pada keadaan"""
         "desc": "Dinamika perasaan yang makin dalam, doa, dan dilema batas hubungan.",
         "poems": [
             {
-                "title": "4. Menunggu",
+                "title": "Menunggu",
                 "content": """Kalimat itu datang menyerbu
 Entah apa jawabku padamu
 Kucari kata yang tak melukai hatimu
@@ -215,7 +230,7 @@ Membuatmu merasa nyaman
 Saat aku berada di sisi"""
             },
             {
-                "title": "5. Dua Puluh Tahun",
+                "title": "Dua Puluh Tahun",
                 "content": """Selamat atas bertambahnya usia,
 Atas perjalanan yang terus menuntunmu
 Menjadi manusia.
@@ -245,7 +260,7 @@ Bukan hanya ketika rapuh,
 Lalu memilih mengeluh."""
             },
             {
-                "title": "6. Kapan Pulang?",
+                "title": "Kapan Pulang?",
                 "content": """Bertanya setiap pekan:
 "Kapan pulang?"
 Kujawab minggu depan
@@ -273,7 +288,7 @@ Pertanyaan darimu setiap pekannya."""
         "desc": "Keheningan yang membingungkan, jarak yang merenggang, dan tanya tanpa jawab.",
         "poems": [
             {
-                "title": "7. Potret",
+                "title": "Potret",
                 "content": """Suara teredam
 Bak kulit legam
 Mata yang temaram
@@ -287,7 +302,7 @@ Tak mudah padam
 Ketika malam"""
             },
             {
-                "title": "8. Sikapmu",
+                "title": "Sikapmu",
                 "content": """Aku tak tahu salahku
 Kau selalu menghindar saat bertemu
 Begitu dingin sikapmu
@@ -304,7 +319,7 @@ Tanpa sepatah kata kau ucapkan
 Membiarkan hening menjadi jawaban"""
             },
             {
-                "title": "9. Berubah",
+                "title": "Berubah",
                 "content": """Sifatmu mulai berubah
 Tak lagi seperti semula
 Kurasa kian membeku dan resah
@@ -331,7 +346,7 @@ Semoga kau paham arah yang kau tuju."""
         "desc": "Puncak perjalanan rasa: Belajar berdamai, memaafkan, dan mengikhlaskan.",
         "poems": [
             {
-                "title": "10. Melepaskan",
+                "title": "Melepaskan",
                 "content": """Selamat menikmati langit griya
 Sebelum melaju ke kota hujan
 Semoga kembali dengan kabar bahagia
@@ -348,7 +363,7 @@ Tetap menjadi diri sendiri
 Meski nantinya berujung asing"""
             },
             {
-                "title": "11. Singgah dan Pergi",
+                "title": "Singgah dan Pergi",
                 "content": """Kau tak pernah berisik
 Walau dunia kian memekik
 Selalu tenang dalam diam
@@ -370,7 +385,7 @@ Yang pernah singgah
 Sebelum akhirnya kau melangkah"""
             },
             {
-                "title": "12. Nihil",
+                "title": "Nihil",
                 "content": """Nihil rasanya
 Atas segala usahaku selama ini.
 Aku membiarkanmu
@@ -412,8 +427,28 @@ Bagi hatiku."""
     }
 }
 
+# 5. Navigasi Sidebar (Pintasan Langsung ke Babak / Puisi)
+st.sidebar.title("📖 Navigasi Halaman")
+
+nav_options = [
+    "Cover Utama",
+    "Kata Pengantar",
+    "Babak I (Bertemu, Dia, Mengenalmu)",
+    "Babak II (Menunggu, Dua Puluh Tahun, Kapan Pulang?)",
+    "Babak III (Potret, Sikapmu, Berubah)",
+    "Babak IV (Melepaskan, Singgah dan Pergi, Nihil)",
+    "Epilog"
+]
+
+selected_nav = st.sidebar.radio("Lompat ke:", nav_options, index=st.session_state.slide - 1)
+target_slide = nav_options.index(selected_nav) + 1
+
+if target_slide != st.session_state.slide:
+    st.session_state.slide = target_slide
+    st.rerun()
+
 # ---------------------------------------------------------
-# TAMPILAN SLIDE
+# RENDER SLIDE UTAMA
 # ---------------------------------------------------------
 
 # SLIDE 1: COVER
@@ -469,17 +504,17 @@ elif st.session_state.slide == 7:
     """, unsafe_allow_html=True)
 
 # ---------------------------------------------------------
-# NAVIGASI BOTTOM BAR EMOJI (SLIDE 2 - 7)
+# NAVIGASI BOTTOM BAR (SEJAJAR HORIZONTAL)
 # ---------------------------------------------------------
 if st.session_state.slide > 1:
     st.divider()
-    c1, c2, c3 = st.columns([1, 1, 1])
+    b_col1, b_col2, b_col3 = st.columns([1, 1, 1])
     
-    with c1:
+    with b_col1:
         st.button("←", on_click=go_prev, use_container_width=True)
-    with c2:
+    with b_col2:
         st.button("🏠", on_click=go_home, use_container_width=True)
-    with c3:
+    with b_col3:
         if st.session_state.slide < 7:
             st.button("→", on_click=go_next, use_container_width=True)
-            
+    
