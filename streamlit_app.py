@@ -7,7 +7,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# 2. Styling CSS (Font Google Cormorant Garamond + Penyesuaian Ukuran)
+# 2. Styling CSS
 st.markdown("""
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap');
@@ -28,7 +28,7 @@ st.markdown("""
         }
     }
 
-    /* Trik CSS: Paksa tombol navigasi bawah tetap 1 baris berjejer di Layar HP */
+    /* Paksa tombol navigasi bawah tetap 1 baris berjejer di Layar HP */
     div[data-testid="stHorizontalBlock"] {
         display: flex !important;
         flex-direction: row !important;
@@ -42,7 +42,7 @@ st.markdown("""
         min-width: 0 !important;
     }
 
-    /* Custom Styling Tombol Utama (Lebih Panjang & Besar) */
+    /* Custom Styling Tombol Utama */
     div.stButton > button {
         font-size: 1.1rem !important;
         font-weight: 600 !important;
@@ -50,7 +50,7 @@ st.markdown("""
         border-radius: 8px !important;
     }
 
-    /* Typography Cover diperbesar */
+    /* Typography Cover */
     .cover-title {
         font-family: 'Cormorant Garamond', serif;
         font-size: 3.8rem;
@@ -69,7 +69,7 @@ st.markdown("""
         text-align: center;
         color: var(--text-sub);
         margin-bottom: 2.5rem;
-        white-space: nowrap; /* Mengunci teks tetap 1 baris */
+        white-space: nowrap;
         letter-spacing: 0.5px;
     }
 
@@ -455,21 +455,67 @@ Bagi hatiku."""
     }
 }
 
-# 5. Navigasi Sidebar
+# 5. Navigasi Sidebar Berhirarki
 st.sidebar.title("📖 Navigasi Halaman")
 
 nav_options = [
     "Cover Utama",
     "Kata Pengantar",
-    "Babak I (Bertemu, Dia, Mengenalmu)",
-    "Babak II (Menunggu, Dua Puluh Tahun, Kapan Pulang?)",
-    "Babak III (Potret, Sikapmu, Berubah)",
-    "Babak IV (Melepaskan, Singgah dan Pergi, Nihil)",
+    "Babak I",
+    "   • Bertemu",
+    "   • Dia",
+    "   • Mengenalmu",
+    "Babak II",
+    "   • Menunggu",
+    "   • Dua Puluh Tahun",
+    "   • Kapan Pulang?",
+    "Babak III",
+    "   • Potret",
+    "   • Sikapmu",
+    "   • Berubah",
+    "Babak IV",
+    "   • Melepaskan",
+    "   • Singgah dan Pergi",
+    "   • Nihil",
     "Epilog"
 ]
 
-selected_nav = st.sidebar.radio("Lompat ke:", nav_options, index=st.session_state.slide - 1)
-target_slide = nav_options.index(selected_nav) + 1
+nav_to_slide = {
+    "Cover Utama": 1,
+    "Kata Pengantar": 2,
+    "Babak I": 3,
+    "   • Bertemu": 3,
+    "   • Dia": 3,
+    "   • Mengenalmu": 3,
+    "Babak II": 4,
+    "   • Menunggu": 4,
+    "   • Dua Puluh Tahun": 4,
+    "   • Kapan Pulang?": 4,
+    "Babak III": 5,
+    "   • Potret": 5,
+    "   • Sikapmu": 5,
+    "   • Berubah": 5,
+    "Babak IV": 6,
+    "   • Melepaskan": 6,
+    "   • Singgah dan Pergi": 6,
+    "   • Nihil": 6,
+    "Epilog": 7
+}
+
+slide_to_default_index = {
+    1: 0,
+    2: 1,
+    3: 2,
+    4: 6,
+    5: 10,
+    6: 14,
+    7: 18
+}
+
+current_default_index = slide_to_default_index.get(st.session_state.slide, 0)
+
+selected_nav = st.sidebar.radio("Lompat ke:", nav_options, index=current_default_index)
+target_slide = nav_to_slide[selected_nav]
 
 if target_slide != st.session_state.slide:
     st.session_state.slide = target_slide
@@ -543,4 +589,3 @@ if st.session_state.slide > 1:
     with b_col3:
         if st.session_state.slide < 7:
             st.button("→", on_click=go_next, use_container_width=True)
-            
